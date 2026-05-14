@@ -44,5 +44,13 @@
   },
   "publishConfig": {
     "access": "public"
+  },
+  "homepage": "https://runsynapse.dev",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/calvinling2021-star/synapse.git"
+  },
+  "bugs": {
+    "url": "https://github.com/calvinling2021-star/synapse/issues"
   }
 }
