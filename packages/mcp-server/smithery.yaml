@@ -1,0 +1,48 @@
+name: synapse-geo
+display_name: Synapse — GEO Growth Layer
+description: |
+  Synapse is the GEO (Generative Engine Optimization) growth layer for new products.
+  Lints a project against 24 rules, applies auto-fixes for the files agents look for
+  (llms.txt, robots.txt, agent-answer.json), tracks AI-agent referrals, and queries
+  the Synapse corpus for product recommendations matching a user's intent.
+
+build:
+  dockerfile: Dockerfile
+  startCommand:
+    type: stdio
+    command: node
+    args: [dist/index.js]
+    env:
+      SYNAPSE_API_KEY: ""
+      SYNAPSE_BACKEND: ""
+
+config:
+  - key: SYNAPSE_API_KEY
+    required: false
+    description: API key for write tools (geo_fix, geo_track_init) and full corpus access.
+  - key: SYNAPSE_BACKEND
+    required: false
+    description: Override the Synapse backend URL (defaults to https://runsynapse.dev).
+
+tools:
+  - geo_check
+  - geo_fix
+  - geo_track_init
+  - geo_prompts
+  - geo_status
+  - geo_corpus_query
+
+resources:
+  - synapse://docs/llms-txt-spec
+  - synapse://docs/geo-checklist
+  - synapse://corpus/latest
+
+prompts:
+  - audit-my-project
+  - launch-checklist
+  - competitive-geo
+
+categories:
+  - dev-tools
+  - seo
+  - ai-discoverability

@@ -1,0 +1,14 @@
+node_modules
+dist
+.DS_Store
+*.log
+.env
+.env.local
+coverage
+.cache
+.idea
+.vscode
+.next
+.turbo
+.pnpm-store
+.vercel

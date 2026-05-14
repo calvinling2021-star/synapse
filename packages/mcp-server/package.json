@@ -1,0 +1,48 @@
+{
+  "name": "@calvin8miles/mcp-server",
+  "version": "0.1.1",
+  "description": "Synapse MCP server — gives Claude Code, Cursor, Windsurf, Cline, Continue, Zed direct access to GEO checks, auto-fixes, and live dashboard data.",
+  "license": "MIT",
+  "type": "module",
+  "main": "dist/index.js",
+  "bin": {
+    "synapse-mcp": "dist/index.js",
+    "synapse-mcp-http": "dist/http.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "smithery.yaml",
+    "mcp.json"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json && node -e \"require('fs').chmodSync('dist/index.js', 0o755); require('fs').chmodSync('dist/http.js', 0o755);\"",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "echo 'no unit tests for the MCP server yet' && exit 0",
+    "start": "node dist/index.js",
+    "start:http": "node dist/http.js"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "synapse",
+    "geo",
+    "ai-discoverability"
+  ],
+  "engines": {
+    "node": ">=18.17"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.0.4",
+    "@calvin8miles/geo-lint": "workspace:*",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@types/node": "^20.12.7",
+    "typescript": "^5.5.4"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "name": "synapse-monorepo",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Synapse — the GEO growth layer. CLI + MCP server + linter + web dashboard for making new products discoverable by AI coding agents.",
+  "license": "MIT",
+  "packageManager": "pnpm@9.12.3",
+  "engines": {
+    "node": ">=18.17"
+  },
+  "scripts": {
+    "build": "pnpm -r --filter \"./packages/**\" run build",
+    "typecheck": "pnpm -r --filter \"./packages/**\" run typecheck",
+    "test": "pnpm -r --filter \"./packages/**\" run test",
+    "lint:self": "node packages/cli/dist/index.js check https://synapse-omega-jade.vercel.app",
+    "clean": "pnpm -r exec rm -rf dist node_modules/.cache"
+  },
+  "devDependencies": {
+    "typescript": "^5.5.4"
+  }
+}

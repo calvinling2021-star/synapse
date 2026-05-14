@@ -1,0 +1,39 @@
+{
+  "name": "synapse-geo",
+  "display_name": "Synapse — GEO Growth Layer",
+  "version": "0.1.0",
+  "description": "Lints, fixes, and tracks how AI coding agents discover and recommend a new product. 24 rules, score 0–100, auto-fixers for llms.txt / robots.txt / agent-answer.json.",
+  "transport": ["stdio", "streamable-http"],
+  "homepage": "https://runsynapse.dev",
+  "repository": "https://github.com/synapse-geo/synapse",
+  "categories": ["dev-tools", "seo", "ai-discoverability"],
+  "auth": {
+    "required": false,
+    "env": "SYNAPSE_API_KEY",
+    "notes": "Optional API key for geo_fix, geo_track_init, and authenticated corpus access. All read-only tools work without auth."
+  },
+  "install": {
+    "stdio": {
+      "command": "npx",
+      "args": ["-y", "@calvin8miles/mcp-server"]
+    },
+    "streamable_http": {
+      "url": "http://localhost:8787/mcp",
+      "start_command": "npx -y @calvin8miles/mcp-server --http"
+    }
+  },
+  "tools": [
+    "geo_check",
+    "geo_fix",
+    "geo_track_init",
+    "geo_prompts",
+    "geo_status",
+    "geo_corpus_query"
+  ],
+  "resources": [
+    "synapse://docs/llms-txt-spec",
+    "synapse://docs/geo-checklist",
+    "synapse://corpus/latest"
+  ],
+  "prompts": ["audit-my-project", "launch-checklist", "competitive-geo"]
+}

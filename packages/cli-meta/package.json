@@ -1,0 +1,37 @@
+{
+  "name": "synapse-geo",
+  "version": "0.1.1",
+  "description": "Synapse — GEO check every vibe coder runs before they launch. Thin wrapper for the `npx synapse-geo` UX (delegates to @synapse/cli).",
+  "license": "MIT",
+  "bin": {
+    "synapse-geo": "bin/synapse.cjs",
+    "synapse": "bin/synapse.cjs"
+  },
+  "files": [
+    "bin",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "echo 'no build'",
+    "typecheck": "echo 'no typecheck'",
+    "test": "echo 'no tests'"
+  },
+  "dependencies": {
+    "@calvin8miles/cli": "workspace:*"
+  },
+  "engines": {
+    "node": ">=18.17"
+  },
+  "keywords": [
+    "synapse",
+    "geo",
+    "generative-engine-optimization",
+    "llms-txt",
+    "ai-discoverability",
+    "cli"
+  ],
+  "publishConfig": {
+    "access": "public"
+  }
+}

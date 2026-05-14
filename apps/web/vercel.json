@@ -1,0 +1,21 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "nextjs",
+  "buildCommand": "next build",
+  "installCommand": "npm install --no-audit --no-fund",
+  "headers": [
+    {
+      "source": "/s.js",
+      "headers": [
+        { "key": "cache-control", "value": "public, max-age=300, must-revalidate" },
+        { "key": "content-type", "value": "application/javascript; charset=utf-8" }
+      ]
+    },
+    {
+      "source": "/(llms.txt|llms-full.txt|sitemap.xml|robots.txt|discover.json|.well-known/agent-answer.json)",
+      "headers": [
+        { "key": "cache-control", "value": "public, max-age=300, must-revalidate" }
+      ]
+    }
+  ]
+}

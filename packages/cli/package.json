@@ -1,0 +1,44 @@
+{
+  "name": "@calvin8miles/cli",
+  "version": "0.1.1",
+  "description": "Synapse CLI — the GEO check every vibe coder runs before they launch. Commands: init, check, fix, deploy, status.",
+  "license": "MIT",
+  "type": "module",
+  "main": "dist/index.js",
+  "bin": {
+    "synapse": "dist/index.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json && node -e \"require('fs').chmodSync('dist/index.js', 0o755)\"",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "echo 'no unit tests for the CLI yet' && exit 0"
+  },
+  "keywords": [
+    "synapse",
+    "geo",
+    "cli",
+    "ai-discoverability",
+    "llms-txt"
+  ],
+  "engines": {
+    "node": ">=18.17"
+  },
+  "dependencies": {
+    "@calvin8miles/geo-lint": "workspace:*",
+    "chalk": "^5.3.0",
+    "commander": "^12.1.0",
+    "ora": "^8.1.1"
+  },
+  "devDependencies": {
+    "@types/node": "^20.12.7",
+    "typescript": "^5.5.4"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
